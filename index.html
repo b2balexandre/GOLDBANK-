@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GoldBank UI</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="Logo.png" alt="GoldBank Logo">
+        <div class="sidebar-brand-text">GOLDBANK-CARTÕES S/A</div>
+      </div>
+      <nav class="sidebar-nav">
+        <button class="sidebar-link active" data-target="home">
+          <span class="sidebar-icon">🏠</span>
+          <span>INÍCIO</span>
+        </button>
+        <button class="sidebar-link" data-target="produtos">
+          <span class="sidebar-icon">📦</span>
+          <span>MEUS PRODUTOS</span>
+        </button>
+        <button class="sidebar-link" data-target="ajuda">
+          <span class="sidebar-icon">?</span>
+          <span>AJUDA</span>
+        </button>
+      </nav>
+      <button class="logout-button">SAIR</button>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-badge"></div>
+          <div class="topbar-title">GOLDBANK - CARTÕES S/A</div>
+        </div>
+        <div class="user-info">
+          <div class="avatar-placeholder">
+            <img src="avatar.png" alt="Avatar">
+          </div>
+          <div class="user-name">Edson Porto</div>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="page page-home active" data-page="home">
+          <section class="account-card">
+            <div class="account-summary">
+              <div class="summary-title">RESUMO DA MINHA CONTA</div>
+              <div class="balance">R$ 15.420,50</div>
+              <div class="limit">MEU LIMITE DISPONÍVEL: R$ 5.800,00</div>
+            </div>
+            <div class="card-image-placeholder">
+              <img src="cartão.png" alt="Cartão GoldBank">
+            </div>
+          </section>
+
+          <section class="actions-grid">
+            <button class="action-button" data-target="pix">
+              <span class="action-icon">
+                <img src="pix icon.png" alt="Pix">
+              </span>
+              <span class="action-label">FAZER PIX</span>
+            </button>
+            <button class="action-button" data-target="boleto">
+              <span class="action-icon">
+                <img src="codigo de barra.png" alt="Boleto">
+              </span>
+              <span class="action-label">PAGAR BOLETO</span>
+            </button>
+            <button class="action-button" data-target="receber">
+              <span class="action-icon">
+                <img src="cifrão icon.png" alt="Receber">
+              </span>
+              <span class="action-label">RECEBER</span>
+            </button>
+            <button class="action-button" data-target="extrato">
+              <span class="action-icon">
+                <img src="ver estrato icon.png" alt="Extrato">
+              </span>
+              <span class="action-label">VER EXTRATO</span>
+            </button>
+            <button class="action-button gtk-action" type="button">
+              <span class="action-icon">
+                <img src="gtk.png" alt="GTK">
+              </span>
+              <span class="action-label">GTK</span>
+            </button>
+          </section>
+
+          <section class="sales-panel">
+            <div class="panel-header">
+              <div class="panel-title">MINHAS VENDAS</div>
+              <div class="panel-header-icon">📊</div>
+            </div>
+            <div class="panel-cards">
+              <button class="panel-card" data-target="produtos">
+                <div class="panel-icon">
+                  <img src="vendas na maquininha.png" alt="Vendas na Maquininha">
+                </div>
+                <strong>VENDAS NA MAQUININHA</strong>
+              </button>
+              <button class="panel-card" data-target="pix">
+                <div class="panel-icon">
+                  <img src="adiantar dinheiro.png" alt="Adiantar Dinheiro">
+                </div>
+                <strong>ADIANTAR DINHEIRO</strong>
+              </button>
+            </div>
+          </section>
+
+          <section class="minerio-panel">
+            <div class="panel-header">
+              <div class="panel-title">MINÉRIO</div>
+            </div>
+            <div class="minerio-track" aria-label="Vídeos de minério">
+              <video src="Gravar_2026_06_27_17_44_54_273.mp4" autoplay muted loop playsinline preload="metadata"></video>
+              <video src="Gravar_2026_06_27_17_46_00_137.mp4" autoplay muted loop playsinline preload="metadata"></video>
+              <video src="Gravar_2026_06_27_17_47_25_443.mp4" autoplay muted loop playsinline preload="metadata"></video>
+              <video src="Gravar_2026_06_27_17_48_16_211.mp4" autoplay muted loop playsinline preload="metadata"></video>
+            </div>
+          </section>
+
+          <section class="videos-panel">
+            <div class="panel-header">
+              <div class="panel-title">VÍDEOS</div>
+            </div>
+            <div class="videos-grid">
+              <video src="video1.mp4" controls playsinline preload="metadata"></video>
+              <video src="video2.mp4" controls playsinline preload="metadata"></video>
+              <video src="video3.mp4" controls playsinline preload="metadata"></video>
+            </div>
+          </section>
+        </section>
+
+        <section class="page" data-page="pix">
+          <div class="page-header">
+            <button class="back-button" data-target="home">Voltar</button>
+            <h1>Fazer PIX</h1>
+          </div>
+          <form class="form-card">
+            <label class="form-group">
+              <span>PIX para</span>
+              <input type="text" placeholder="Nome ou chave" />
+            </label>
+            <label class="form-group">
+              <span>Valor</span>
+              <input type="text" placeholder="R$ 0,00" />
+            </label>
+            <label class="form-group">
+              <span>Mensagem</span>
+              <input type="text" placeholder="Opcional" />
+            </label>
+            <button type="button" class="primary-button">Enviar PIX</button>
+          </form>
+        </section>
+
+        <section class="page" data-page="boleto">
+          <div class="page-header">
+            <button class="back-button" data-target="home">Voltar</button>
+            <h1>Pagar Boleto</h1>
+          </div>
+          <form class="form-card">
+            <label class="form-group">
+              <span>Código do boleto</span>
+              <input type="text" placeholder="00000 00000 00000 00000 00000 000000 0" />
+            </label>
+            <label class="form-group">
+              <span>Valor</span>
+              <input type="text" placeholder="R$ 0,00" />
+            </label>
+            <button type="button" class="primary-button">Pagar Boleto</button>
+          </form>
+        </section>
+
+        <section class="page" data-page="receber">
+          <div class="page-header">
+            <button class="back-button" data-target="home">Voltar</button>
+            <h1>Receber</h1>
+          </div>
+          <div class="form-card">
+            <p>Compartilhe seu QR Code ou chave PIX com o cliente para receber pagamentos rapidamente.</p>
+            <div class="page-card">
+              <strong>Chave PIX</strong>
+              <span>meuemail@exemplo.com</span>
+            </div>
+            <div class="page-card">
+              <strong>QRCODE</strong>
+              <span>Gerar QR Code</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="extrato">
+          <div class="page-header">
+            <button class="back-button" data-target="home">Voltar</button>
+            <h1>Extrato</h1>
+          </div>
+          <div class="form-card">
+            <div class="transaction-row">
+              <div>
+                <strong>Venda na maquininha</strong>
+                <p>Hoje • 14:32</p>
+              </div>
+              <span>+ R$ 320,00</span>
+            </div>
+            <div class="transaction-row">
+              <div>
+                <strong>Pagamento boleto</strong>
+                <p>Ontem • 18:09</p>
+              </div>
+              <span>- R$ 122,40</span>
+            </div>
+            <div class="transaction-row">
+              <div>
+                <strong>Recebimento PIX</strong>
+                <p>2 dias atrás • 11:05</p>
+              </div>
+              <span>+ R$ 890,00</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="produtos">
+          <div class="page-header">
+            <button class="back-button" data-target="home">Voltar</button>
+            <h1>Meus Produtos</h1>
+          </div>
+          <div class="form-card">
+            <div class="page-card">
+              <strong>Conta corrente</strong>
+              <span>Saldo disponível R$ 15.420,50</span>
+            </div>
+            <div class="page-card">
+              <strong>Cartão Gold</strong>
+              <span>Limite R$ 5.800,00</span>
+            </div>
+            <div class="page-card">
+              <strong>Maquininha</strong>
+              <span>Receba vendas e antecipações</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" data-page="ajuda">
+          <div class="page-header">
+            <button class="back-button" data-target="home">Voltar</button>
+            <h1>Ajuda</h1>
+          </div>
+          <div class="form-card">
+            <p>Se precisar de suporte, fale com o atendente ou leia nossa central de ajuda.</p>
+            <div class="page-card">
+              <strong>Fale conosco</strong>
+              <span>chat@goldbank.com.br</span>
+            </div>
+            <div class="page-card">
+              <strong>FAQ</strong>
+              <span>Dúvidas sobre transferências, boletos e cartões.</span>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="bottom-nav">
+      <button class="nav-button active" data-target="home">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2L4 5v6c0 5 3.33 9.74 8 11 4.67-1.26 8-6 8-11V5l-8-3z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="nav-label">INÍCIO</span>
+      </button>
+      <button class="nav-button" data-target="produtos">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          </svg>
+        </span>
+        <span class="nav-label">MEUS PRODUTOS</span>
+      </button>
+      <button class="nav-button" data-target="ajuda">
+        <span class="nav-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M11.5 16h1" fill="currentColor"/>
+            <path d="M10.5 10.5c0-1 1-1.5 1.5-1.5s1.5.5 1.5 1.5c0 1-1 1.2-1.5 1.8-.5.6-.5 1.2-.5 1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="nav-label">AJUDA</span>
+      </button>
+    </nav>
+  </div>
+</body>
+</html>
